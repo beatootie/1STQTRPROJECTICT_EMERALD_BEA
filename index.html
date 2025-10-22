@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Q1 Project</title>
+  <style>
+    :root {
+      --bg-main: #f4f7fa;
+      --accent: pink;
+      --accent-light: #e7f0fb;
+      --dark: #212a3a;
+      --white: #fff;
+      --soft-card: #fcfcfc;
+      --border: #e3e7ea;
+      --shadow: 0 2px 12px rgba(60,100,180,0.07);
+    }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: var(--bg-main);
+      color: var(--dark);
+      margin: 0;
+    }
+    .header {
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 5vw;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 55;
+    }
+    .portfolio-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 2px;
+      display: flex; align-items: center;
+      gap: 8px;
+    }
+    .portfolio-logo img {
+      height: 32px; width:32px; vertical-align: middle;
+    }
+    nav {
+      display:flex; gap:2rem;
+    }
+    nav a {
+      color: var(--dark);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .hero {
+      background: linear-gradient(90deg,var(--accent-light),var(--bg-main));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 80px 0 60px 0;
+    }
+    .hero img {
+      width: 128px; height:128px; border-radius: 50%; border:4px solid var(--accent);
+      margin-bottom: 16px;
+      object-fit: cover;
+    }
+    .hero h1 {
+      font-size: 2.5em;
+      margin-bottom: 6px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .highlight {
+      color: var(--accent);
+    }
+    .hero p {
+      font-size: 1.2em;
+      color: #687896;
+      margin-top: 4px;
+    }
+    .section {
+      width: 88vw;
+      max-width: 900px;
+      margin: 48px auto;
+      background: var(--soft-card);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 36px 30px 32px 30px;
+      border: 1px solid var(--border);
+    }
+    .section-title {
+      color: var(--accent);
+      font-size: 1.9em;
+      margin-bottom: 18px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .about-content {
+      font-size: 1.13em;
+      line-height: 1.7;
+      color: #314363;
+      margin-bottom: 22px;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .skills-list li {
+      padding: 10px 18px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 20px;
+      font-weight: 600;
+      box-shadow: 0 1px 6px rgba(60,100,180,0.04);
+      font-size: 1em;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+    .project-card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 22px;
+      text-align:left;
+      transition: transform 0.15s;
+    }
+    .project-card:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 24px rgba(60,100,180,0.10);
+      border-color: var(--accent);
+    }
+    .project-title {
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 1.21em;
+    }
+    .project-desc {
+      color: #4a587a;
+      font-size: 1em;
+      margin-bottom: 8px;
+    }
+    .project-tags { display:flex; gap:11px; flex-wrap: wrap; margin-top:4px;}
+    .project-tags span {
+      padding: 4px 10px; background: #f2f8fd; color: #5b9df9; border-radius:12px; font-size:.97em;
+    }
+    .contact-form { max-width:450px; margin:0 auto; }
+    .form-group {margin-bottom:18px;}
+    .form-group label {font-weight:600; margin-bottom:8px; display:block;}
+    .form-group input, .form-group textarea {
+      width:100%;padding:11px; border-radius:7px; border:1px solid var(--border); font-family:inherit; font-size:1em;
+      background: #f7fafd;
+    }
+    .form-group input[type="submit"] {
+      background: var(--accent);
+      color: var(--white);
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      box-shadow:0 2px 6px rgba(61,120,180,0.07);
+      margin-top:12px;
+      transition: background .2s;
+    }
+    .form-group input[type="submit"]:hover {
+      background: #4074ce;
+    }
+    .footer {
+      background: var(--white);
+      color: #96a7c7;
+      text-align: center;
+      padding: 23px 0;
+      font-size: 1em;
+      border-top: 1px solid var(--border);
+      margin-top: 80px;
+    }
+    @media (max-width:670px){
+      .projects{grid-template-columns:1fr;}
+      .section{padding:20px 9px;}
+      .header{padding:1rem 10px;}
+      .skills-list{gap:7px;}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="portfolio-logo">
+      <img src="figma_logo.jpg" alt="Logo">
+      Bea Manaloto
+    </div>
+</header>
+
+  <section class="hero">
+    <img src="id.pdf" alt="Profile Image">
+    <h1>Hi, I'm <span class="highlight">Beatrice Manaloto</span></h1>
+    <p>Student</p>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-title">About Me</div>
+    <div class="about-content">
+      Hello! I am a Grade 9 student based in Angeles, Philippines. My hobbies include reading, writing, and playing games I love reading, learning new skills, and sharing what I discover.
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section-title">Media I enjoy (Interests)</div>
+    <ul class="skills-list">
+      <li>Star Wars</li>
+      <li>Bleach</li>
+      <li>Detriot Become Human</li>
+      <li>Devil May Cry</li>
+      <li>Tokyo Ghoul</li>
+      <li>Scott Pilgrim</li>
+      <li>Music</li>
+      <li>Call of Duty</li>
+      <li>Red Dead Redemption 2</li>
+      <li>Movies</li>
+      <li>Fullmetal Alchemist</li>
+      <li>Junji Ito</li>
+      <li>Avatar: The Last Airbender</li>
+      <li>Chilling Adventures of Sabrina</li>
+      <li>Chainsaw Man</li>
+      <li>Fruits Basket</li>
+      <li>Shameless</li>
+      <li>Alice in Borderland</li>
+    </ul>
+  </section>
+
+<section class="section" id="works">
+  <div class="section-title">My Works</div>
+  <div style="display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;">
+    <div style="flex:1; min-width:200px; max-width:340px;">
+      <img src="work1.jpg" alt="Work 1" style="width:100%; border-radius:12px; box-shadow:0 2px 12px rgba(60,100,180,0.07); border:1px solid #e3e7ea;">
+      <div style="margin-top:8px; background:#f2f6fa; border-radius:8px; padding:9px 14px; color:#314363; font-size:1em;">
+        Work 1: OBMC Robotics Club Application Form
+      </div>
+    </div>
+    <div style="flex:1; min-width:200px; max-width:340px;">
+      <img src="work2.jpg" alt="Work 2" style="width:100%; border-radius:12px; box-shadow:0 2px 12px rgba(60,100,180,0.07); border:1px solid #e3e7ea;">
+      <div style="margin-top:8px; background:#f2f6fa; border-radius:8px; padding:9px 14px; color:#314363; font-size:1em;">
+        Work 2: My Personal Slambook
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="section" id="contact">
+    <div class="section-title">Contact Me</div>
+    <form class="contact-form" action="#" method="POST">
+      <div class="form-group">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name"required>
+      </div>
+      <div class="form-group">
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Your Message:</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+      <div class="form-group">
+        <input type="submit" value="Send Message">
+      </div>
+    </form>
+  </section>
+</body>
+</html>
